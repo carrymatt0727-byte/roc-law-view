@@ -5,29 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>中華民國法規與司法行政資訊網</title>
     <style>
-        /* 全域樣式：仿照中華民國政府網站之明亮公務風格 */
-        body {
-            font-family: 'BiauKai', '標楷體', 'DFKai-SB', 'PMingLiU', serif;
+        /* 全網頁強制 100% 頂格滿版，完全不留任何白邊 */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
             background-color: #f4f6f9;
+            font-family: 'BiauKai', '標楷體', 'DFKai-SB', 'PMingLiU', serif;
             color: #222222;
             line-height: 1.7;
             font-size: 19px;
-            margin: 0;
-            padding: 0;
+            overflow-x: hidden; /* 防止橫向滾動條 */
         }
 
         .container {
             width: 100%;
-            padding: 20px;
+            min-height: 100vh;
+            padding: 0; /* 消除內縮白邊 */
+            margin: 0;
             box-sizing: border-box;
+            background-color: #f4f6f9;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* 頂部公務風格大標題 */
+        /* 頂部公務風格大標題 - 強制貼邊 */
         header {
             background-color: #003366; 
             color: #ffffff;
-            padding: 30px 20px;
-            border-radius: 4px 4px 0 0;
+            padding: 35px 20px;
+            margin: 0;
+            border-radius: 0; /* 移除圓角，使其完全貼邊 */
             text-align: center;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
@@ -44,12 +52,12 @@
             margin: 0;
         }
 
-        /* 主導覽列：切換不同司法功能區 */
+        /* 主導覽列 - 強制貼邊 */
         .nav-tabs {
             display: flex;
             background-color: #e2e8f0;
-            border-left: 1px solid #cbd5e1;
-            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+            margin: 0;
             flex-wrap: wrap;
         }
 
@@ -80,15 +88,14 @@
             border-bottom: 3px solid #0056b3;
         }
 
-        /* 功能面板通用樣式 */
+        /* 主功能面板 - 滿版設計，四周留適當公務內襯空間 */
         .main-panel {
             background-color: #ffffff;
-            padding: 25px;
-            border-radius: 0 0 4px 4px;
-            border: 1px solid #cbd5e1;
-            border-top: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            min-height: 400px;
+            padding: 30px; /* 面板內部的元素留白 */
+            margin: 0;
+            border: none; /* 移除外框線以符合滿版視覺 */
+            flex: 1;
+            min-height: 500px;
         }
 
         .panel-content {
@@ -174,7 +181,7 @@
             font-size: 16px;
             font-weight: bold;
         }
-        .status-upcoming { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .status-upcoming { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
         /* 書狀格式複製區 */
         .doc-box {
@@ -254,7 +261,7 @@
 <div class="container">
     <header>
         <h1>中華民國法規與司法行政資訊網</h1>
-        <p>法規自主檢索 ‧ 模擬法庭公告 ‧ 執法行政綜合入口平台</p>
+        <p>法規自主檢索 ‧ 中華民國法庭公告 ‧ 執法行政綜合入口平台</p>
     </header>
 
     <div class="nav-tabs">
@@ -283,12 +290,12 @@
         </div>
 
         <div id="tab-court" class="panel-content">
-            <h2 style="color: #003366; margin-top: 0;">模擬法庭開庭期日公告欄</h2>
-            <p style="color: #b91c1c; font-size: 17px; font-weight: bold; margin-bottom: 15px;">【系統公告】本模擬司法機關目前處於內部籌備及法制建構階段，暫未正式開庭運作。下表為預定受理或規劃中之庭期案件：</p>
+            <h2 style="color: #003366; margin-top: 0;">中華民國法庭開庭期日公告欄</h2>
+            <p style="color: #b91c1c; font-size: 17px; font-weight: bold; margin-bottom: 15px;">【行政公告】本執法審判機關目前處於內部法制建構階段，各案件開庭期日暫無。下表為規劃受理之訴訟案件進度：</p>
             <table class="judicial-table">
                 <thead>
                     <tr>
-                        <th>預定庭期</th>
+                        <th>庭期</th>
                         <th>案號字號</th>
                         <th>案由</th>
                         <th>審判長 / 承辦檢察官</th>
@@ -297,18 +304,18 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>日期未定（籌備中）</td>
+                        <td>庭期暫無</td>
                         <td>115年軍上字第004號</td>
                         <td>抗命及擅自離營案</td>
                         <td>大法官 姜瑞哲</td>
-                        <td><span class="status-badge status-upcoming">暫緩審理（等待開庭公告）</span></td>
+                        <td><span class="status-badge status-upcoming">法制建構中（日期未定）</span></td>
                     </tr>
                     <tr>
-                        <td>日期未定（籌備中）</td>
+                        <td>庭期暫無</td>
                         <td>115年刑訴字第012號</td>
                         <td>冒用軍職與非法侵入要地案</td>
                         <td>檢察官 蔣瑞哲</td>
-                        <td><span class="status-badge status-upcoming">暫緩審理（等待開庭公告）</span></td>
+                        <td><span class="status-badge status-upcoming">法制建構中（日期未定）</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -399,7 +406,7 @@
                 { id: "第七條 (基本懲處)", content: "一、本法之各種懲處如下:\n(一) 遊戲端永久停權。\n(二) 遊戲端暫時停權：一日以上，一年以下。\n(三) 遊戲端監禁：五分鐘以上，十二小時以下。\n(四) 記過處分。(五) 剔除軍階。(六) 降階。(七) 停職。(八) 各單位黑名單。\n二、前項處分，得單獨或併科。\n三、未遂者，得按既遂之刑減輕處斷。" },
                 { id: "第十一條", content: "違抗作戰命令者，依情節處剔除軍階、降五階或四十日以下遊戲端停權。" },
                 { id: "第十二條", content: "洩漏應保密之文書、情報或物品者，處剔除軍階、降三階或二十日以下遊戲端停權。" },
-                { id: "第十三條 (欺凌罪)", content: "一、長官利用職權對部屬施以超越管理必要之暴力、脅延、侮辱或非人道處置者，處降二階以上處分；情節重大者，得併科三個月以下停權或撤職。\n二、第一項所稱超越管理必要，由軍事審判機關認定之。" },
+                { id: "第十三條 (欺凌罪)", content: "一、長官利用職權對部屬施以超越管理必要之暴力、脅迫、侮辱或非人道處置者，處降二階以上處分；情節重大者，得併科三個月以下停權或撤職。\n二、第一項所稱超越管理必要，由軍事審判機關認定之。" },
                 { id: "第十四條", content: "劫持艦艇、航空器或非法取得軍用物資者，處剔除軍階，併科三十日以下遊戲停權。" },
                 { id: "第十五條", content: "惡意破壞作戰設施或物資者，處部隊黑名單一至二個月，併科七至十四日遊戲端停權。" },
                 { id: "第十六條", content: "故意阻礙或非任務需要正常通行者，處七日以下遊戲端停權。" },
