@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中華民國法規與司法行政資訊網</title>
+    <style>
+        /* 全域樣式：仿照中華民國政府網站之明亮公務風格 */
+        body {
+            font-family: 'BiauKai', '標楷體', 'DFKai-SB', 'PMingLiU', serif;
+            background-color: #f4f6f9;
+            color: #222222;
+            line-height: 1.7;
+            font-size: 19px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 頂部公務風格大標題 */
+        header {
+            background-color: #003366; 
+            color: #ffffff;
+            padding: 30px 20px;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #e0e8f5;
+            font-size: 18px;
+            margin: 0;
+        }
+
+        /* 主導覽列：切換不同司法功能區 */
+        .nav-tabs {
+            display: flex;
+            background-color: #e2e8f0;
+            border-left: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: 'BiauKai', '標楷體', serif;
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 10px;
+            background: none;
+            border: none;
+            font-size: 19px;
+            font-weight: bold;
+            color: #334155;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            background-color: #cbd5e1;
+            color: #003366;
+        }
+
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: #003366;
+            border-bottom: 3px solid #0056b3;
+        }
+
+        /* 功能面板通用樣式 */
+        .main-panel {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 0 0 4px 4px;
+            border: 1px solid #cbd5e1;
+            border-top: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            min-height: 400px;
+        }
+
+        .panel-content {
+            display: none;
+        }
+
+        .panel-content.active {
+            display: block;
+        }
+
+        /* 搜尋區與選擇區樣式 */
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            font-family: 'BiauKai', '標楷體', serif;
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 18px;
+            border: 1px solid #a0aec0;
+            border-radius: 4px;
+            font-size: 19px;
+        }
+
+        .btn-primary {
+            font-family: 'BiauKai', '標楷體', serif;
+            padding: 12px 30px;
+            background-color: #0056b3; 
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover { background-color: #003d82; }
+
+        .btn-secondary {
+            font-family: 'BiauKai', '標楷體', serif;
+            padding: 10px 20px;
+            background-color: #f1f5f9;
+            color: #004488;
+            border: 1px solid #bfdbfe;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-secondary:hover { background-color: #e2e8f0; }
+        .btn-secondary.active { background-color: #004488; color: #ffffff; }
+
+        /* 表格排版 */
+        .judicial-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .judicial-table th, .judicial-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .judicial-table th {
+            background-color: #f1f5f9;
+            color: #003366;
+            font-weight: bold;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .status-upcoming { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+        /* 書狀格式複製區 */
+        .doc-box {
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .doc-title {
+            font-size: 22px;
+            color: #b91c1c;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .doc-template {
+            background-color: #ffffff;
+            border: 1px dashed #94a3b8;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 16px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        /* 申訴信箱表單樣式 */
+        .complaint-form {
+            max-width: 700px;
+            margin-top: 20px;
+            border: 1px solid #cbd5e1;
+            padding: 25px;
+            background-color: #f8fafc;
+            border-radius: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #003366;
+        }
+
+        .form-control {
+            font-family: 'BiauKai', '標楷體', serif;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #a0aec0;
+            border-radius: 4px;
+            font-size: 18px;
+            box-sizing: border-box;
+        }
+
+        /* 法條呈現樣式 */
+        .law-section {
+            border-left: 6px solid #004488;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            background-color: #f8fafc;
+        }
+        .law-title { font-size: 26px; color: #004488; margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 5px;}
+        .article-block { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #e2e8f0; }
+        .article-title { font-size: 20px; font-weight: bold; color: #cc0000; }
+        .article-content { font-size: 19px; color: #333333; margin: 5px 0 0 0; text-align: justify; white-space: pre-line;}
+        .highlight { background-color: #fff3cd; color: #ba2121; font-weight: bold; padding: 0 2px;}
+
+        .welcome-msg { text-align: center; color: #4a5568; padding: 40px; border: 2px dashed #cbd5e1; border-radius: 4px; background-color: #fafafa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>中華民國法規與司法行政資訊網</h1>
+        <p>法規自主檢索 ‧ 模擬法庭公告 ‧ 執法行政綜合入口平台</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-law')">法規檢索系統</button>
+        <button class="tab-btn" onclick="switchTab('tab-court')">憲兵與法庭公告</button>
+        <button class="tab-btn" onclick="switchTab('tab-docs')">司法書狀下載區</button>
+        <button class="tab-btn" onclick="switchTab('tab-links')">司法風紀申訴信箱</button>
+    </div>
+
+    <div class="main-panel">
+        
+        <div id="tab-law" class="panel-content active">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="請輸入法規關鍵字（如：停權、現役軍人、超車）...">
+                <button onclick="performSearch()" class="btn-primary">搜尋條文</button>
+            </div>
+            <div style="margin-bottom: 20px; border-top: 1px dashed #cbd5e1; padding-top: 15px;">
+                <p style="font-size: 17px; color: #555; margin: 0 0 10px 0;">或選擇欲查閱的法典：</p>
+                <button id="btn-0" class="btn-secondary" onclick="selectLaw(0)">陸海空軍刑法</button>
+                <button id="btn-1" class="btn-secondary" onclick="selectLaw(1)">中華民國刑法</button>
+                <button id="btn-2" class="btn-secondary" onclick="selectLaw(2)">道路交通管理處罰條例</button>
+            </div>
+            <div id="legalContent" class="welcome-msg">
+                請於上方輸入關鍵字搜尋，或點選特定法典按鈕查閱。條文預設不直接公開。
+            </div>
+        </div>
+
+        <div id="tab-court" class="panel-content">
+            <h2 style="color: #003366; margin-top: 0;">模擬法庭開庭期日公告欄</h2>
+            <p style="color: #b91c1c; font-size: 17px; font-weight: bold; margin-bottom: 15px;">【系統公告】本模擬司法機關目前處於內部籌備及法制建構階段，暫未正式開庭運作。下表為預定受理或規劃中之庭期案件：</p>
+            <table class="judicial-table">
+                <thead>
+                    <tr>
+                        <th>預定庭期</th>
+                        <th>案號字號</th>
+                        <th>案由</th>
+                        <th>審判長 / 承辦檢察官</th>
+                        <th>目前狀態</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>日期未定（籌備中）</td>
+                        <td>115年軍上字第004號</td>
+                        <td>抗命及擅自離營案</td>
+                        <td>大法官 姜瑞哲</td>
+                        <td><span class="status-badge status-upcoming">暫緩審理（等待開庭公告）</span></td>
+                    </tr>
+                    <tr>
+                        <td>日期未定（籌備中）</td>
+                        <td>115年刑訴字第012號</td>
+                        <td>冒用軍職與非法侵入要地案</td>
+                        <td>檢察官 蔣瑞哲</td>
+                        <td><span class="status-badge status-upcoming">暫緩審理（等待開庭公告）</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="tab-docs" class="panel-content">
+            <h2 style="color: #003366; margin-top: 0;">司法訴訟文書範本區</h2>
+            <p style="color: #666; font-size: 17px;">向檢察機關或法庭提起訴訟時，請複製並依格式填寫，提交予承辦人員。</p>
+            
+            <div class="doc-box">
+                <p class="doc-title">【範本一】刑事起訴/告訴狀</p>
+                <div class="doc-template">
+訴狀名稱：刑事告訴狀
+告訴人（原告）：【填寫您的名字/職級】
+被告（嫌疑人）：【填寫對方名字/單位】
+
+訴訟請求：
+為被告涉嫌違反【寫出法條名稱，如：中華民國刑法第四十三條妨害公務罪】，依法提請偵辦。
+
+犯罪事實與經過：
+於民國115年__月__日__時__分，被告在【地點】蓄意進行以下違法行為：
+【詳細描述事情發生經過，例如：使用球棒襲擊執勤中之哨兵】
+
+相關證據：
+1. 錄影檔案或截圖（請附連結）：
+2. 目擊證人姓名：
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-links" class="panel-content">
+            <h2 style="color: #003366; margin-top: 0;">司法院法制審議委員會電子申訴信箱</h2>
+            <p style="color: #666; font-size: 17px;">民眾或執法人員如遇濫權執法、不公裁判或涉嫌違反風紀之情事，得於本信箱具名提交申訴。（本信箱後端系統已上線，提交後將直接轉交承辦人員信箱紀錄）</p>
+            
+            <form id="complaintForm" class="complaint-form">
+                <input type="hidden" name="access_key" value="c49678e3-c3f2-46ab-8434-001da310732f">
+                <input type="hidden" name="subject" value="新司法申訴/投訴案件通報">
+                <input type="hidden" name="from_name" value="行政資訊網自動通報">
+
+                <div class="form-group">
+                    <label for="reporter_name">申訴人姓名 / 職級單位</label>
+                    <input type="text" id="reporter_name" name="申訴人" class="form-control" required placeholder="例如：憲兵二兵 某某某 或 遊客">
+                </div>
+
+                <div class="form-group">
+                    <label for="reporter_email">聯絡電子郵件 (用於回覆進度)</label>
+                    <input type="email" id="reporter_email" name="聯絡信箱" class="form-control" required placeholder="請輸入可收信之電子郵件">
+                </div>
+
+                <div class="form-group">
+                    <label for="target_name">被申訴對象（人員或單位）</label>
+                    <input type="text" id="target_name" name="被申訴對象" class="form-control" required placeholder="請註明違失之人員姓名或所屬執法單位">
+                </div>
+
+                <div class="form-group">
+                    <label for="complaint_content">具體違失事實與訴求</label>
+                    <textarea id="complaint_content" name="詳細事實" class="form-control" rows="6" required placeholder="請詳細敘述事件發生之時間、地點、過程以及違反之法規條文。如附帶證據（如雲端截圖、影片），請將連結一併附於此處。"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%;">提交行政申訴書</button>
+                
+                <div id="formResult" style="margin-top: 15px; font-size: 18px; font-weight: bold; text-align: center;"></div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    const legalDatabase = [
+        {
+            title: "陸海空軍刑法 (Criminal Code of the Armed Forces)",
+            articles: [
+                { id: "【前言、基本資訊】", content: "編發機關：中華民國司法院法制審議委員會\n編發日期：民國 115年 2月 19日\n適用範圍：全國陸海空軍軍人之言行舉止 \n本件係由司法院法制審議委員會發佈，用以規定本國軍人之言行舉止，促進軍紀。" },
+                { id: "第一條", content: "現役軍人犯本法之罪者，依本法處罰。" },
+                { id: "第二條", content: "現役軍人犯本法之罪後，如喪失現役軍人身分者，仍適用本法處罰。" },
+                { id: "第三條", content: "本法所稱現役軍人，係指經正式進入國軍編制，並擁有軍階或職務之人員。" },
+                { id: "第四條", content: "敵人係指下列人員：\n(一) 經國防部正式公告為敵對勢力之成員。\n(二) 未經許可持械進入軍事管制區，且無視警告之武裝人員。\n(三) 正在對現役軍人或無辜遊客進行攻擊之武裝個體。" },
+                { id: "第五條", content: "本法所稱「長官」，指於軍階、職務或職權範圍內，軍銜高於自身者，或依法擔任管理職務之單位幹部。" },
+                { id: "第七條 (基本懲處)", content: "一、本法之各種懲處如下:\n(一) 遊戲端永久停權。\n(二) 遊戲端暫時停權：一日以上，一年以下。\n(三) 遊戲端監禁：五分鐘以上，十二小時以下。\n(四) 記過處分。(五) 剔除軍階。(六) 降階。(七) 停職。(八) 各單位黑名單。\n二、前項處分，得單獨或併科。\n三、未遂者，得按既遂之刑減輕處斷。" },
+                { id: "第十一條", content: "違抗作戰命令者，依情節處剔除軍階、降五階或四十日以下遊戲端停權。" },
+                { id: "第十二條", content: "洩漏應保密之文書、情報或物品者，處剔除軍階、降三階或二十日以下遊戲端停權。" },
+                { id: "第十三條 (欺凌罪)", content: "一、長官利用職權對部屬施以超越管理必要之暴力、脅延、侮辱或非人道處置者，處降二階以上處分；情節重大者，得併科三個月以下停權或撤職。\n二、第一項所稱超越管理必要，由軍事審判機關認定之。" },
+                { id: "第十四條", content: "劫持艦艇、航空器或非法取得軍用物資者，處剔除軍階，併科三十日以下遊戲停權。" },
+                { id: "第十五條", content: "惡意破壞作戰設施或物資者，處部隊黑名單一至二個月，併科七至十四日遊戲端停權。" },
+                { id: "第十六條", content: "故意阻礙或非任務需要正常通行者，處七日以下遊戲端停權。" },
+                { id: "第十七條", content: "故意發布虛假軍事通報者，處降兩階並處十四日以下遊戲端停權。" },
+                { id: "第十八條", content: "傳送機密予敵對勢力者，處剔除軍階，併科七至二十一日遊戲端停權。" }
+            ]
+        },
+        {
+            title: "中華民國刑法 (第一編 總則 / 第二編 分則)",
+            articles: [
+                { id: "第一條 (法例)", content: "行為之處罰，以行為時之法律有明文規定者為限。" },
+                { id: "第二條", content: "一、行為後法律有變更者，適用行為時之法律。但行為後之法律有利於行為人者，適用最有利於行為人之法律。\n二、案件經裁判確定後，未執行或執行未完畢，而相關法律規定廢止該行為之處罰者，免除其刑之執行。\n三、本法之遊戲係指延平營區。" },
+                { id: "第三條", content: "一、本法於在中華民國領域內犯罪者，適用之。\n二、在中華民國領域外之中華民國船艦或航空器內犯罪者，以在中華民國領域內犯罪論。" },
+                { id: "第四條", content: "犯罪之行為或結果，有一在中華民國領域內者，視為在中華民國領域內犯罪。" },
+                { id: "第五條", content: "在中華民國領域外，外國人對於中華民國人民犯罪者，適用本法。" },
+                { id: "第六條", content: "已施行之法律、命令，與本法相抵觸者，優先適用本法。" },
+                { id: "第七條", content: "同一行為雖經外國確定裁判，仍得依本法處斷。但在外國已受刑之全部或一部執行者，得免其刑之全部或一部之執行。" },
+                { id: "第八條 (刑事責任)", content: "一、非出於故意或過失之行為，不得科以處罰。\n二、過失行為，僅於法律特別規定時，方得處罰。" },
+                { id: "第九條", content: "行為人對於構成犯罪之事實，明知並有意使其發生者，為故意。" },
+                { id: "第十七條 (刑罰種類)", content: "本法所規定之刑罰種類如下：\n一、遊戲端永久停權。\n二、遊戲端暫時停權：一日以上、一年以下。\n三、遊戲端監禁：五分鐘以上、十二小時以下。\n四、Discord伺服器端永久/暫時停權。\n五、Discord伺服器端禁言。\n六、褫奪公權。" },
+                { id: "第四十三條 (妨害公務罪)", content: "一、對於公務員依法執行職務時，施強暴脅迫者，處十四天以下遊戲停權。\n二、意圖使公務員執行職務或妨害其依法執行之職務或使公務員辭職，而施強暴脅迫者，亦同。\n三、犯前兩項之罪，因而致公務員於死者，處三個月以上半年以下遊戲停權；致重傷者，處一個月以上三個月以下遊戲停權。" },
+                { id: "第五五條 (湮滅證據罪)", content: "偽造、變造、湮滅或隱匿關係他人刑事被告案件之證據，或使用偽造、變造之證據者，處十日以下遊戲停權。" },
+                { id: "第五六條", content: "犯前條之罪，於案件判決確定前自白者，減輕或免除其刑。" },
+                { id: "第五十七條 (偽證及誣告罪)", content: "一、意圖他人受刑事或懲戒處分，向該管公務員誣告者，處八日以下遊戲停權。\n二、意圖他人受刑事或懲戒處分，而偽造、變造證據，或使用偽造、變造之證據者，亦同。" },
+                { id: "第五十八條 (公共危險罪)", content: "一、失火燒燬建築物或其他供水、陸、空運輸之舟、車、航空機者，處十二日以下遊戲停權。\n二、第一項之未遂犯罰之。\n三、預備犯第一項之罪者，處八日以下遊戲停權。" },
+                { id: "第五十九條", content: "損壞或壅塞陸路、水路、橋樑或其他公眾往來之設備，處十四日以下遊戲停權。" },
+                { id: "第六十條", content: "駕駛車輛於營內蛇行、無故變道或故意衝撞他人者，處五日以下遊戲停權。" },
+                { id: "第六十一條", content: "以任何方式阻礙人員通行廊道者，處三日以上五日以下遊戲暫時停權。嚴重者得處八日以上十二日以下遊戲暫時停權。" }
+            ]
+        },
+        {
+            title: "道路交通管理處罰條例",
+            articles: [
+                { id: "第一條", content: "應加強道路交通管理，維護交通秩序，確保交通安全，制定本條例。" },
+                { id: "第二條", content: "道路交通管理、處罰，依本條例規定；本條例未規定者，依其他法律規定。" },
+                { id: "第三條 (用詞定義)", content: "一、道路：指公路、街道、廣場、走廊或其他供公眾通行之地方。\n二、車道：指以護欄或標線劃定道路之部分，及其他供車輛行駛之道路。\n三、人行道：指為專供行人通行之騎樓、走廊，及劃設供行人行走之地面道路。\n四、行人穿越道：指在道路上以標線劃設，供行人穿越道路之地方。\n五、標誌：指管制道路交通，表示警告、禁制、指示，而以文字或圖案繪製之標牌。\n六、標線：指管制道路交通，表示警告、禁制、指示，而在路面或其他設施上劃設之線條、圖形或文字。\n七、號誌：指管制道路交通，表示行進、注意、停止，而以手勢、光色、音響、文字等指示之訊號。\n八、車輛：指非依軌道電力架設，而以原動機行駛之汽車、慢車及其他行駛於道路之動力車輛。\n九、大眾捷運系統車輛：指大眾捷運法所定大眾捷運系統使用之專用動力車輛。\n十、臨時停車：指車輛因上、下人、客，裝卸物品..." },
+                { id: "第四條 (各式車輛駕駛限制)", content: "下列為各式車輛之駕駛門檻及規定：\n一、憲兵執勤用車：僅憲兵成員可駕駛。\n二、威力吉普車(Willys MB)：無限制。\n三、悍馬車(M998)：無限制。\n四、吉普牧馬人(Jeep Wrangler)：無限制。\n五、突襲者用車(Fiat Toro Volcano,Chevy Tahoe,Willys MB Raider)：僅突襲者可駕駛。\n六、運兵車(International 7400)：非訓練招募教官不得駕駛。\n七、AAV-7兩棲突襲車(AAV7)：僅海軍陸戰隊成員可駕駛。\n八、重型增程機動戰術卡車(M978A4)：未經特許請勿駕駛。\n九、軍用卡車(M939)：非訓練招募教官不得駕駛。\n十、特戰突擊車(SC-09A)：僅陸軍航空第六〇三旅特戰第五營成員可駕駛。\n十一、各類坦克車：陸軍成員經執照考核後可駕駛。\n十二、工蜂六型多管火箭(KungFeng VI MLRS)：僅陸軍機械化步兵第三三三旅成員可駕駛。\n十三、雷霆2000多管火箭系統(Thunderbolt-2000)：僅陸軍機械化步兵第三三三旅成員可駕駛。\n十四、牽引車(Tug)：僅空軍第一戰術戰鬥機聯隊成員可駕駛。\n十五、高爾夫球車(Buggy)：僅空軍第一戰術戰鬥機聯隊成員可駕駛。\n十六、愛國者三型防空車暨雷達車(HEMTT Air Missile)：僅空軍第一戰術戰鬥機聯隊成員經執照考核..." },
+                { id: "第十一條", content: "一、突襲活動不受第五條（靠右行駛）規定。\n二、如有重大集合活動，突襲者及遊客不得隨意駕駛具攻擊性載具。" }
+            ]
+        }
+    ];
+
+    function showWelcomeMessage() {
+        document.getElementById("legalContent").innerHTML = `
+            <div class="welcome-msg">
+                請於上方<strong>輸入關鍵字進行精準搜尋</strong>，<br>
+                或直接<strong>點選特定法典按鈕</strong>來查閱完整條文。
+            </div>`;
+        clearActiveButtons();
+    }
+
+    function clearActiveButtons() {
+        for (let i = 0; i < 3; i++) {
+            const btn = document.getElementById(`btn-${i}`);
+            if(btn) btn.classList.remove("active");
+        }
+    }
+
+    function selectLaw(index) {
+        document.getElementById("searchInput").value = "";
+        clearActiveButtons();
+        document.getElementById(`btn-${index}`).classList.add("active");
+
+        const container = document.getElementById("legalContent");
+        container.innerHTML = "";
+
+        const law = legalDatabase[index];
+        const lawSection = document.createElement("div");
+        lawSection.className = "law-section";
+        
+        const lawTitle = document.createElement("h2");
+        lawTitle.className = "law-title";
+        lawTitle.innerText = law.title;
+        lawSection.appendChild(lawTitle);
+
+        law.articles.forEach(art => {
+            const artBlock = document.createElement("div");
+            artBlock.className = "article-block";
+            artBlock.innerHTML = `<div class="article-title">${art.id}</div><p class="article-content">${art.content}</p>`;
+            lawSection.appendChild(artBlock);
+        });
+        container.appendChild(lawSection);
+    }
+
+    function performSearch() {
+        const keyword = document.getElementById("searchInput").value.trim();
+        if (!keyword) { showWelcomeMessage(); return; }
+        clearActiveButtons();
+
+        const container = document.getElementById("legalContent");
+        container.innerHTML = "";
+        let hasResults = false;
+
+        legalDatabase.forEach(law => {
+            const filtered = law.articles.filter(art => 
+                art.id.toLowerCase().includes(keyword.toLowerCase()) ||
+                art.content.toLowerCase().includes(keyword.toLowerCase())
+            );
+
+            if (filtered.length > 0) {
+                hasResults = true;
+                const lawSection = document.createElement("div");
+                lawSection.className = "law-section";
+                lawSection.innerHTML = `<h2 class="law-title">${law.title}</h2>`;
+
+                filtered.forEach(art => {
+                    const block = document.createElement("div");
+                    block.className = "article-block";
+                    block.innerHTML = `
+                        <div class="article-title">${highlightText(art.id, keyword)}</div>
+                        <p class="article-content">${highlightText(art.content, keyword)}</p>
+                    `;
+                    lawSection.appendChild(block);
+                });
+                container.appendChild(lawSection);
+            }
+        });
+
+        if (!hasResults) {
+            container.innerHTML = `<div style="text-align:center; color:#666; font-size:20px; padding:30px;">找不到與「${keyword}」相關的法規。</div>`;
+        }
+    }
+
+    function highlightText(text, keyword) {
+        if (!keyword) return text;
+        const regex = new RegExp(`(${keyword})`, 'gi');
+        return text.replace(regex, `<span class="highlight">$1</span>`);
+    }
+
+    document.getElementById("searchInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") performSearch();
+    });
+
+    // === Web3Forms 非同步阻斷跳轉監聽常式 ===
+    const form = document.getElementById('complaintForm');
+    const result = document.getElementById('formResult');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerText = "正在安全傳輸行政申訴書...";
+        result.style.color = "#334155";
+        result.innerText = "請稍候...";
+
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: json
+        })
+        .then(async (response) => {
+            let res = await response.json();
+            if (response.status == 200) {
+                result.style.color = "#065f46";
+                result.innerText = "【行政通知】申訴報告書已成功送達司法院法制審議委員會。";
+                form.reset();
+            } else {
+                result.style.color = "#b91c1c";
+                result.innerText = "傳輸失敗：" + res.message;
+            }
+        })
+        .catch(error => {
+            result.style.color = "#b91c1c";
+            result.innerText = "網路錯誤，請稍後再試。";
+        })
+        .then(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "提交行政申訴書";
+            setTimeout(() => { result.innerText = ""; }, 8000);
+        });
+    });
+</script>
+
+</body>
+</html>
